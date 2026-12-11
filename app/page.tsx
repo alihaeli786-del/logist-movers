@@ -3,6 +3,9 @@
 import { FormEvent, useEffect, useState } from "react";
 import Image from "next/image";
 
+const smsConsentText =
+  "I agree to receive recurring dispatch service and load opportunity text messages from Logist Movers at the mobile number I provided. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not required to request dispatch information.";
+
 const equipment = [
   {
     name: "Dry Van",
@@ -237,6 +240,7 @@ export default function Home() {
 
     const form = event.currentTarget;
     const formData = new FormData(form);
+    const smsOptIn = formData.get("sms_opt_in") === "on";
 
     const data = {
       name: formData.get("name"),
@@ -245,6 +249,10 @@ export default function Home() {
       mc_number: formData.get("mc_number"),
       equipment: formData.get("equipment"),
       message: formData.get("message"),
+      sms_opt_in: smsOptIn ? "Yes — explicitly checked" : "No — not checked",
+      sms_consent_wording: smsOptIn ? smsConsentText : "Not applicable",
+      sms_consent_page: "https://www.logistmovers.com/#contact",
+      sms_client_submitted_at_utc: new Date().toISOString(),
       _subject: "New Carrier Lead - Logist Movers Website",
       _template: "table",
     };
@@ -1200,6 +1208,21 @@ export default function Home() {
                   placeholder="Tell us about preferred lanes, current location, or dispatch requirements..."
                   className="rounded-xl border border-white/10 bg-[#06111f] px-5 py-4 outline-none focus:border-blue-500 sm:col-span-2"
                 />
+
+                <div className="rounded-xl border border-white/10 bg-[#06111f] p-5 text-sm leading-6 text-slate-300 sm:col-span-2">
+                  <label className="flex cursor-pointer items-start gap-3">
+                    <input
+                      type="checkbox"
+                      name="sms_opt_in"
+                      className="mt-1 h-5 w-5 shrink-0 accent-cyan-400"
+                    />
+                    <span>{smsConsentText}</span>
+                  </label>
+                  <p className="mt-3 text-xs leading-5 text-slate-400">
+                    Read our <a className="text-cyan-300 underline" href="/privacy">Privacy Policy</a> and{" "}
+                    <a className="text-cyan-300 underline" href="/sms-terms">SMS Terms</a>.
+                  </p>
+                </div>
 
                 <button
                   disabled={formStatus === "sending"}
