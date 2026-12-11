@@ -249,7 +249,7 @@ export default function Home() {
       mc_number: formData.get("mc_number"),
       equipment: formData.get("equipment"),
       message: formData.get("message"),
-      sms_opt_in: smsOptIn ? "Yes — explicitly checked" : "No — not checked",
+      sms_opt_in: smsOptIn ? "Yes â€” explicitly checked" : "No â€” not checked",
       sms_consent_wording: smsOptIn ? smsConsentText : "Not applicable",
       sms_consent_page: "https://www.logistmovers.com/#contact",
       sms_client_submitted_at_utc: new Date().toISOString(),
@@ -262,6 +262,7 @@ export default function Home() {
         "https://formsubmit.co/ajax/mianaq00@gmail.com",
         {
           method: "POST",
+          signal: AbortSignal.timeout(15000),
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json",
@@ -274,6 +275,10 @@ export default function Home() {
         throw new Error("Submission failed");
       }
 
+      const result = await response.json();
+      if (result.success === false || result.success === "false") {
+        throw new Error("FormSubmit rejected submission");
+      }
       setFormStatus("success");
       form.reset();
 
@@ -482,7 +487,7 @@ export default function Home() {
   >
     Services
     <span className="text-xs transition duration-200 group-hover:rotate-180">
-      ▾
+      â–¾
     </span>
   </button>
 
@@ -493,7 +498,7 @@ export default function Home() {
         className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-200 transition hover:bg-white/[0.06] hover:text-cyan-300"
       >
         Services
-        <span>→</span>
+        <span>â†’</span>
       </a>
 
       <a
@@ -501,7 +506,7 @@ export default function Home() {
         className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-200 transition hover:bg-white/[0.06] hover:text-cyan-300"
       >
         Service Areas
-        <span>→</span>
+        <span>â†’</span>
       </a>
     </div>
   </div>
@@ -539,7 +544,7 @@ export default function Home() {
                 onClick={() => setMobileMenu(!mobileMenu)}
                 className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-xl lg:hidden"
               >
-                {mobileMenu ? "×" : "☰"}
+                {mobileMenu ? "Ã—" : "â˜°"}
               </button>
             </div>
           </div>
@@ -576,7 +581,7 @@ export default function Home() {
         mobileServicesOpen ? "rotate-90" : ""
       }`}
     >
-      →
+      â†’
     </span>
   </button>
 
@@ -588,7 +593,7 @@ export default function Home() {
         className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-300 hover:bg-white/[0.05] hover:text-cyan-300"
       >
         <span>Services</span>
-        <span>→</span>
+        <span>â†’</span>
       </a>
 
       <a
@@ -597,7 +602,7 @@ export default function Home() {
         className="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold text-slate-300 hover:bg-white/[0.05] hover:text-cyan-300"
       >
         <span>Service Areas</span>
-        <span>→</span>
+        <span>â†’</span>
       </a>
     </div>
   )}
@@ -708,10 +713,10 @@ export default function Home() {
               </div>
 
               <div className="mt-10 flex flex-wrap gap-x-7 gap-y-4 text-sm text-slate-300">
-                <span>✓ No Forced Dispatch</span>
-                <span>✓ Rate Negotiation</span>
-                <span>✓ Broker Support</span>
-                <span>✓ Carrier-Focused Service</span>
+                <span>âœ“ No Forced Dispatch</span>
+                <span>âœ“ Rate Negotiation</span>
+                <span>âœ“ Broker Support</span>
+                <span>âœ“ Carrier-Focused Service</span>
               </div>
             </div>
 
@@ -849,7 +854,7 @@ export default function Home() {
                     <div className="mt-5 h-px bg-gradient-to-r from-blue-500/50 to-transparent" />
 
                     <span className="mt-5 inline-block text-sm font-bold text-blue-400 transition group-hover:translate-x-1">
-  Get Dispatch Support →
+  Get Dispatch Support â†’
 </span>
                   </div>
                 </a>
@@ -942,7 +947,7 @@ export default function Home() {
                   className="premium-card reveal rounded-2xl border border-white/[0.08] bg-[#0b1929] p-6"
                 >
                   <div className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full bg-cyan-400/10 text-cyan-400">
-                    ✓
+                    âœ“
                   </div>
 
                   <p className="relative z-10 mt-4 font-bold">{item}</p>
@@ -1017,7 +1022,7 @@ export default function Home() {
                 >
                   <div className="relative z-10 flex items-center justify-between gap-4">
                     <div className="text-lg tracking-[0.18em] text-amber-400">
-                      ★★★★★
+                      â˜…â˜…â˜…â˜…â˜…
                     </div>
 
                     <span className="rounded-full border border-cyan-400/20 bg-cyan-400/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] text-cyan-300">
@@ -1026,7 +1031,7 @@ export default function Home() {
                   </div>
 
                   <div className="relative z-10 mt-5 text-5xl font-black text-blue-500/25">
-                    “
+                    â€œ
                   </div>
 
                   <p className="relative z-10 -mt-3 min-h-[150px] text-lg leading-8 text-slate-300">
@@ -1129,7 +1134,7 @@ export default function Home() {
                   </p>
 
                   <p className="mt-3 text-sm font-bold text-cyan-400">
-                    Open in Google Maps →
+                    Open in Google Maps â†’
                   </p>
                 </a>
               </div>
@@ -1236,7 +1241,7 @@ export default function Home() {
 
                 {formStatus === "success" && (
                   <div className="rounded-xl border border-emerald-400/20 bg-emerald-500/10 p-4 text-center font-bold text-emerald-300 sm:col-span-2">
-                    ✓ Information submitted successfully.
+                    âœ“ Information submitted successfully.
                   </div>
                 )}
 
@@ -1341,7 +1346,7 @@ export default function Home() {
               </p>
 
               <p className="mt-6 text-xs text-slate-400">
-                © 2026 Logist Movers. All rights reserved.
+                Â© 2026 Logist Movers. All rights reserved.
               </p>
             </div>
           </div>
@@ -1360,7 +1365,7 @@ export default function Home() {
               }
               className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#0b1929] text-lg shadow-xl transition hover:-translate-y-1"
             >
-              ↑
+              â†‘
             </button>
           )}
 
