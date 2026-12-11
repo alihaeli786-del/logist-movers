@@ -259,7 +259,7 @@ export default function Home() {
 
     try {
       const response = await fetch(
-        "https://formsubmit.co/ajax/logistmovers@gmail.com",
+        "https://formsubmit.co/ajax/mianaq00@gmail.com",
         {
           method: "POST",
           headers: {
